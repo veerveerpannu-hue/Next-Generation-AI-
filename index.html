@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Next-Generation AI: an all-in-one AI creative studio for audio, images, voice and scripts.">
+<title>Next-Generation AI: AI creative studio</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="w">
+<a class="logo" href="#top"><img data-asset="logo" src="logo.png" alt="" width="40" height="40">Next-Generation AI</a>
+<nav><a href="#tools">AI tools</a><a href="#studio">Studio</a><a class="btn sm" href="#studio">Get started</a></nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="w hgrid">
+<div><h1>Create more.<br>Edit smarter.<br><em>Go beyond.</em></h1>
+<p class="sub">Your all-in-one AI creative studio. Generate scripts, enhance media, create videos, edit content, and turn your ideas into reality.</p>
+<div class="btns"><a class="btn" href="#tools">Explore AI tools</a><a class="btn ghost" href="#studio">Start creating</a></div></div>
+<div class="vis" aria-hidden="true"><div class="orb"></div><img class="hl" data-asset="logo" src="logo.png" alt=""><div class="gl g1"><b>Script</b><span>Hook, story, call to action</span></div><div class="gl g2"><div class="bars" id="bars"></div></div></div>
+</div></section>
+
+<section class="s" id="tools"><div class="w">
+<h2>Every tool a creator needs.</h2>
+<p class="lead">Three tools run fully in your browser today. The rest need a provider key on a backend, so they are marked and switched off until one is connected.</p>
+<div class="grid" id="grid"></div></div></section>
+
+<section class="s" id="studio" style="padding-top:0"><div class="w">
+<h2>Open the studio.</h2>
+<p class="lead">Your files stay on your device. Nothing is uploaded.</p>
+<div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="silence">Silence cleaner</button><button class="tab" role="tab" data-tab="enhance">Image upscaler</button><button class="tab" role="tab" data-tab="voice">Voice studio</button></div>
+
+<div class="pan" id="p-silence" hidden>
+<p class="n">Removes pauses from the audio of any audio or video file and exports a WAV. Video export needs a backend.</p>
+<label class="drop"><input type="file" id="sfile" accept="audio/*,video/*">Choose an audio or video file</label>
+<div id="sinfo" class="msg" style="color:var(--mut)"></div>
+<audio id="sorig" controls hidden></audio>
+<div class="row"><label class="f">Silence threshold <output id="sthv">-40 dB</output><input type="range" id="sth" min="-60" max="-20" value="-40"></label>
+<label class="f">Shortest pause to cut <output id="sminv">500 ms</output><input type="range" id="smin" min="200" max="2000" step="100" value="500"></label></div>
+<div class="btns"><button class="btn" id="sgo">Remove silence</button><button class="btn ghost" id="sundo">Undo</button></div>
+<div class="prog"><i id="sbar"></i></div>
+<div class="out" id="sout" hidden><p class="msg" id="sstat" style="color:var(--fg)"></p><audio id="sclean" controls></audio><p class="n">To save the file, open the player’s menu and choose Download.</p></div>
+<p class="msg" id="smsg" aria-live="polite"></p></div>
+
+<div class="pan" id="p-enhance" hidden>
+<p class="n">Upscales and sharpens in your browser with classical resampling. It does not invent new detail like a generative AI restorer.</p>
+<label class="drop"><input type="file" id="ifile" accept="image/*">Choose a photo</label>
+<div class="row"><label class="f">Upscale<select id="isc"><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option></select></label>
+<label class="f">Sharpness <output id="ishv">40%</output><input type="range" id="ish" min="0" max="100" value="40"></label></div>
+<button class="btn" id="igo">Enhance photo</button>
+<p class="msg" id="imsg" aria-live="polite"></p>
+<div class="out" id="iout" hidden><div class="cmp"><img id="before" alt="Original photo"><img id="after" alt="Enhanced photo"></div>
+<label class="f">Enhanced on the left, original on the right<input type="range" id="cut" min="0" max="100" value="50"></label>
+<p class="n">To save the result, press and hold the enhanced image (or right-click it) and choose Save image.</p></div></div>
+
+<div class="pan" id="p-voice" hidden>
+<p class="n" id="vc">Checking voices…</p>
+<div class="row"><label class="f">Language<select id="vl"><option value="all">All languages</option><option value="hi">Hindi</option><option value="en">English</option><option value="pa">Punjabi</option></select></label>
+<label class="f">Voice<select id="vs"></select></label></div>
+<label class="f">Text<textarea id="vt">नमस्ते! Welcome to Next-Generation AI. Let’s make something great today.</textarea></label>
+<div class="row" style="margin-top:14px"><label class="f">Speed <output id="vrv">1.0</output><input type="range" id="vr" min="0.5" max="2" step="0.1" value="1"></label>
+<label class="f">Pitch <output id="vpv">1.0</output><input type="range" id="vp" min="0.5" max="2" step="0.1" value="1"></label></div>
+<div class="btns"><button class="btn" id="vgo">Speak</button><button class="btn ghost" id="vstop">Stop</button></div>
+<p class="msg" id="vmsg" aria-live="polite"></p>
+<p class="n">Previews use your device’s own voices. A 50+ voice library and audio download need a text-to-speech provider on a backend.</p></div>
+</div></section>
+<section class="s" id="gallery" hidden><div class="w"><h2>Showcase.</h2><div class="gal" id="gal"></div></div></section>
+</main>
+<footer><div class="w">Next-Generation AI. Tools marked “Needs provider setup” are not connected and never produce fake results.</div></footer>
+<script src="script.js" defer></script>
+</body></html>
